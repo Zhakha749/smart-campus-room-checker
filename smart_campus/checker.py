@@ -40,8 +40,15 @@ def check_availability(
     """
     if start <= now:
         return Result(False, "Start time must be in the future.")
-    if duration_minutes <= 0 or duration_minutes > MAX_DURATION_MINUTES:
+    if duration_minutes <= 0:
         return Result(False, "Invalid duration.")
+    if duration_minutes > MAX_DURATION_MINUTES:
+        return Result(
+            False,
+            f"Invalid duration: {duration_minutes} minutes requested. "
+            "The maximum booking length is 120 minutes; "
+            "please choose a duration from 1 to 120 minutes.",
+        )
     if room_id in set(blocked_rooms):
         return Result(False, f"Room {room_id} is blocked and cannot be booked.")
 
