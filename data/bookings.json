@@ -1,0 +1,9 @@
+{
+  "_note": "Fictional demo data only. No real people, rooms or schedules.",
+  "blocked_rooms": ["B-404"],
+  "bookings": [
+    {"id": "BK-001", "room_id": "A-101", "start": "2030-01-15T10:00", "end": "2030-01-15T11:00", "owner": "Demo Group Alpha"},
+    {"id": "BK-002", "room_id": "A-101", "start": "2030-01-15T13:00", "end": "2030-01-15T14:30", "owner": "Demo Group Beta"},
+    {"id": "BK-003", "room_id": "C-210", "start": "2030-01-15T09:00", "end": "2030-01-15T10:00", "owner": "Demo Club Gamma"}
+  ]
+}
