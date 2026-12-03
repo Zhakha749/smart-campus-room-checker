@@ -64,7 +64,10 @@ def test_issue2_duration_120_is_accepted():
 
 
 def test_issue2_duration_121_rejected_with_clear_message():
-    r = check("A-101", "2030-01-15T15:00", 121)
+    bookings = copy.deepcopy(DATA["bookings"])
+    snapshot = copy.deepcopy(bookings)
+    r = check("A-101", "2030-01-15T15:00", 121, bookings)
+    assert bookings == snapshot  # AC5: data untouched on rejection
     assert not r.available
     assert "121 minutes" in r.message
     assert "maximum booking length is 120 minutes" in r.message
