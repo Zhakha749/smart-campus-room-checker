@@ -54,3 +54,26 @@ def test_ac5_bookings_unchanged():
     check("A-101", "2030-01-15T10:30", 60, bookings)
     check("A-101", "2030-01-15T16:00", 60, bookings)
     assert bookings == snapshot
+
+
+# --- Regression tests for Issue #2 (duration boundary feedback) ---
+
+def test_issue2_duration_120_is_accepted():
+    r = check("A-101", "2030-01-15T15:00", 120)
+    assert r.available
+
+
+def test_issue2_duration_121_rejected_with_clear_message():
+    bookings = copy.deepcopy(DATA["bookings"])
+    snapshot = copy.deepcopy(bookings)
+    r = check("A-101", "2030-01-15T15:00", 121, bookings)
+    assert bookings == snapshot  # AC5: data untouched on rejection
+    assert not r.available
+    assert "121 minutes" in r.message
+    assert "maximum booking length is 120 minutes" in r.message
+
+
+def test_issue2_duration_0_still_rejected():
+    r = check("A-101", "2030-01-15T15:00", 0)
+    assert not r.available
+    assert r.message == "Invalid duration."
